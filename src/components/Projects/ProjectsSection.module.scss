@@ -1,0 +1,351 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(56px, 9vh, 110px) 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 3vw, 32px);
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.index {
+  font-family: $font-mono;
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba($violet, 0.4);
+  flex: none;
+  user-select: none;
+}
+
+.headerText {
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  @include mono-label($cyan, 11px);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin: 12px 0 0;
+  max-width: 58ch;
+  line-height: 1.65;
+  color: $dim;
+}
+
+.list {
+  display: grid;
+  gap: 18px;
+}
+
+// ===== Карточка проекта =====
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 340px);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  padding: clamp(22px, 3.2vw, 40px);
+  border: 1px solid $line;
+  border-radius: $radius;
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 0%, rgba($violet, 0.08), transparent 65%),
+    linear-gradient(165deg, $surface-2, $surface 65%);
+  @include corner-brackets(18px, rgba($violet, 0.4), 11px);
+  transition:
+    border-color 240ms $ease,
+    box-shadow 240ms $ease;
+
+  &:hover {
+    border-color: $line-bright;
+    @include glow($violet, 0.18, 40px);
+  }
+}
+
+.info {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  @include mono-label($violet, 11px);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.description {
+  margin: 14px 0 0;
+  max-width: 54ch;
+  line-height: 1.7;
+  color: $dim;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 5px 12px;
+  border: 1px solid $line-bright;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  @include mono-label($dim, 11px);
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba($cyan, 0.35);
+  font-family: $font-mono;
+  font-size: 13px;
+  color: $cyan;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    gap 180ms ease;
+
+  &:hover {
+    border-color: $cyan;
+    gap: 10px;
+  }
+}
+
+// ===== Плеер =====
+.player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 363 / 714;
+  max-height: 520px;
+  justify-self: end;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba($cyan, 0.22);
+  background: #03050a;
+  @include glow($cyan, 0.14, 44px);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+}
+
+.iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+// ===== Постер =====
+.poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 44px 22px 40px;
+  border: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 22%, rgba($cyan, 0.13), transparent 70%),
+    radial-gradient(ellipse 90% 55% at 50% 105%, rgba($violet, 0.22), transparent 70%),
+    #04060b;
+  color: $text;
+  cursor: pointer;
+  text-align: center;
+  overflow: hidden;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  @include grid-lines(rgba($cyan, 0.09), 32px);
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 48%, #000 15%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 48%, #000 15%, transparent 78%);
+  opacity: 0.75;
+  transition: opacity 240ms ease;
+}
+
+.halo {
+  position: absolute;
+  top: 16%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($cyan, 0.24), transparent 68%);
+  filter: blur(30px);
+  transition: transform 500ms $ease;
+}
+
+.hudTop,
+.hudBottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  @include mono-label($dim-2, 9px);
+  letter-spacing: 0.18em;
+}
+
+.hudTop {
+  top: 12px;
+}
+
+.hudBottom {
+  bottom: 12px;
+  justify-content: center;
+  color: rgba($cyan, 0.5);
+}
+
+.rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba($magenta, 0.9);
+}
+
+.recDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $magenta;
+  box-shadow: 0 0 8px $magenta;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.drone {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  color: $cyan;
+  filter: drop-shadow(0 0 20px rgba($cyan, 0.5));
+  animation: hover 4s ease-in-out infinite;
+}
+
+.posterTitle {
+  position: relative;
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.posterSub {
+  position: relative;
+  @include mono-label($dim, 10px);
+  letter-spacing: 0.2em;
+}
+
+.play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: 1px solid rgba($cyan, 0.55);
+  border-radius: 999px;
+  background: rgba($cyan, 0.09);
+  font-size: 13px;
+  font-weight: 700;
+  color: $cyan;
+  transition:
+    background 220ms $ease,
+    box-shadow 220ms $ease,
+    transform 220ms $ease;
+}
+
+.playIcon {
+  width: 17px;
+  height: 17px;
+}
+
+.poster:hover {
+  .play {
+    background: rgba($cyan, 0.2);
+    box-shadow: 0 0 26px rgba($cyan, 0.42);
+    transform: scale(1.05);
+  }
+
+  .halo {
+    transform: scale(1.18);
+  }
+
+  .grid {
+    opacity: 1;
+  }
+}
+
+@keyframes hover {
+  0%,
+  100% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(5px) rotate(2deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+
+  .player {
+    justify-self: center;
+    width: min(320px, 100%);
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

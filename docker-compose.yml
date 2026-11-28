@@ -1,0 +1,51 @@
+name: sitemaxim
+
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: sitemaxim-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3002
+      HOST: 0.0.0.0
+    volumes:
+      # Контент визитки правится без пересборки образа
+      - ../backend/data:/app/data:ro
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3002/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - sitemaxim
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Адрес бэкенда, который nginx будет проксировать
+        BACKEND_URL: ${BACKEND_URL:-http://backend:3002}
+    container_name: sitemaxim-frontend
+    restart: unless-stopped
+    ports:
+      - '8080:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - sitemaxim
+
+networks:
+  sitemaxim:
+    driver: bridge

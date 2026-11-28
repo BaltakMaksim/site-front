@@ -1,0 +1,101 @@
+// ===== Палитра =====
+$bg: #04060b;
+$bg-soft: #070b12;
+$surface: #0a1019;
+$surface-2: #0e1622;
+$line: #182334;
+$line-bright: #24384f;
+
+$text: #e9f0fa;
+$dim: #74879e;
+$dim-2: #4d5d72;
+
+$cyan: #22e6ff;
+$violet: #8b5cff;
+$magenta: #ff3d8b;
+$lime: #b6ff3d;
+$amber: #ffb03a;
+$ok: #4dffa6;
+
+// ===== Типографика =====
+$font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+// ===== Геометрия =====
+$container: 1240px;
+$radius: 16px;
+$radius-sm: 10px;
+
+$ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+// ===== Миксины =====
+
+/// HUD-уголки по краям блока. Требует position: relative у элемента.
+@mixin corner-brackets($size: 16px, $color: rgba(34, 230, 255, 0.4), $inset: 10px) {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: $size;
+    height: $size;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  &::before {
+    top: $inset;
+    left: $inset;
+    border-top: 1px solid $color;
+    border-left: 1px solid $color;
+  }
+
+  &::after {
+    right: $inset;
+    bottom: $inset;
+    border-right: 1px solid $color;
+    border-bottom: 1px solid $color;
+  }
+}
+
+/// Моноширинная подпись-лейбл в стиле терминала.
+@mixin mono-label($color: $cyan, $size: 11px) {
+  font-family: $font-mono;
+  font-size: $size;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $color;
+}
+
+/// Неоновое свечение.
+@mixin glow($color, $alpha: 0.35, $blur: 28px) {
+  box-shadow: 0 0 $blur rgba($color, $alpha);
+}
+
+/// Тонкая сетка на фоне блока.
+@mixin grid-lines($color: rgba(255, 255, 255, 0.03), $step: 40px) {
+  background-image:
+    linear-gradient($color 1px, transparent 1px),
+    linear-gradient(90deg, $color 1px, transparent 1px);
+  background-size: $step $step;
+}
+
+/// Обрезка появления текста.
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

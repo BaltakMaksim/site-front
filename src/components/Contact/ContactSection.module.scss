@@ -1,0 +1,167 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 0 0 clamp(48px, 8vh, 96px);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 3vw, 32px);
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.index {
+  font-family: $font-mono;
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba($lime, 0.35);
+  flex: none;
+  user-select: none;
+}
+
+.headerText {
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  @include mono-label($lime, 11px);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin: 12px 0 0;
+  max-width: 58ch;
+  line-height: 1.65;
+  color: $dim;
+}
+
+// ===== Ссылки =====
+.links {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.025), transparent 75%);
+  color: $text;
+  text-decoration: none;
+  transition:
+    border-color 240ms $ease,
+    background 240ms $ease,
+    transform 240ms $ease,
+    box-shadow 240ms $ease;
+  overflow: hidden;
+
+  @include corner-brackets(12px, rgba($lime, 0.35), 8px);
+
+  // Свечение при наведении
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 100% at 0% 50%, rgba($cyan, 0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 300ms $ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-color: $line-bright;
+    transform: translateX(4px);
+    @include glow($cyan, 0.12, 30px);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.linkIndex {
+  flex: none;
+  font-family: $font-mono;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba($cyan, 0.45);
+  padding: 4px 8px;
+  border: 1px solid rgba($cyan, 0.2);
+  border-radius: 6px;
+}
+
+.linkIcon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: $cyan;
+}
+
+.linkLabel {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.linkArrow {
+  flex: none;
+  font-size: 14px;
+  color: $dim-2;
+  transition: color 200ms ease, transform 200ms $ease;
+}
+
+.link:hover .linkArrow {
+  color: $cyan;
+  transform: translate(3px, -3px);
+}
+
+// ===== Футер =====
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 44px;
+  padding: 18px 0 0;
+  border-top: 1px solid $line;
+  font-family: $font-mono;
+  font-size: 11px;
+  color: $dim-2;
+  letter-spacing: 0.1em;
+}
+
+.footerDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(100deg, $cyan, $violet);
+  box-shadow: 0 0 8px rgba($cyan, 0.5);
+}
+
+@media (max-width: 560px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

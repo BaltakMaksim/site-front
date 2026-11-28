@@ -1,0 +1,51 @@
+@use './styles/tokens' as *;
+
+.page {
+  min-height: 100dvh;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: min($container, 100% - clamp(20px, 5vw, 56px));
+  margin-inline: auto;
+}
+
+.loading,
+.error {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: $font-mono;
+  font-size: 14px;
+  color: $dim;
+}
+
+.error {
+  color: $magenta;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: $cyan;
+  box-shadow: 0 0 10px $cyan;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}

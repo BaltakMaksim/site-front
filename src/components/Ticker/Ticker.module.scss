@@ -1,0 +1,58 @@
+@use '../../styles/tokens' as *;
+
+.ticker {
+  position: relative;
+  z-index: 1;
+  margin: clamp(20px, 3vh, 36px) 0 clamp(8px, 2vh, 16px);
+  padding: 16px 0;
+  border-top: 1px solid $line;
+  border-bottom: 1px solid $line;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba($cyan, 0.04), transparent 40%, rgba($violet, 0.05));
+    pointer-events: none;
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 55s linear infinite;
+  will-change: transform;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  white-space: nowrap;
+  @include mono-label($dim, 12px);
+  letter-spacing: 0.16em;
+}
+
+.sep {
+  color: $cyan;
+  opacity: 0.55;
+  font-size: 8px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}

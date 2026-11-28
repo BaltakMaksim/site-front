@@ -1,0 +1,59 @@
+server {
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Docker-шный DNS. Позволяет резолвить адрес бэкенда в рантайме,
+    # поэтому nginx стартует даже если бэкенд временно недоступен.
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    resolver_timeout 5s;
+
+    # Адрес бэкенда подставляется entrypoint-скриптом nginx из переменной окружения
+    set $backend_url "${BACKEND_URL}";
+
+    # Сжатие
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css text/javascript application/javascript
+               application/json application/xml image/svg+xml;
+
+    # Заголовки безопасности
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # API проксируется на бэкенд: локальный контейнер или удалённый сервер.
+    # $request_uri обязателен: при proxy_pass с переменной nginx не добавляет путь сам.
+    location /api/ {
+        proxy_pass $backend_url$request_uri;
+        proxy_http_version 1.1;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+
+        # Для HTTPS-бэкенда
+        proxy_ssl_server_name on;
+    }
+
+    # Долгий кеш для хешированных ассетов Vite
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    # SPA: любой путь отдаёт index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # index.html не кешируем, чтобы обновления подхватывались сразу
+    location = /index.html {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+}

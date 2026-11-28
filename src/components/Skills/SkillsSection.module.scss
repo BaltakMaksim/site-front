@@ -1,0 +1,129 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(56px, 9vh, 110px) 0;
+}
+
+// ===== Заголовок секции =====
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 3vw, 32px);
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.index {
+  font-family: $font-mono;
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba($cyan, 0.3);
+  flex: none;
+  user-select: none;
+}
+
+.headerText {
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  @include mono-label($cyan, 11px);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin: 12px 0 0;
+  max-width: 58ch;
+  line-height: 1.65;
+  color: $dim;
+}
+
+// ===== Сетка карточек =====
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: linear-gradient(165deg, $surface-2 0%, $surface 60%);
+  overflow: hidden;
+  @include corner-brackets(15px, rgba($cyan, 0.32), 9px);
+  transition:
+    border-color 240ms $ease,
+    box-shadow 240ms $ease;
+
+  &:hover {
+    border-color: $line-bright;
+    @include glow($cyan, 0.16, 34px);
+  }
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid $line;
+}
+
+.cardIndex {
+  flex: none;
+  margin-top: 2px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba($cyan, 0.25);
+  background: rgba($cyan, 0.07);
+  font-family: $font-mono;
+  font-size: 11px;
+  font-weight: 700;
+  color: $cyan;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.cardDescription {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: $dim;
+}
+
+.orbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+
+@media (max-width: 560px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .groups {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,112 @@
+@use './tokens' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  color-scheme: dark;
+
+  --c-cyan: #{$cyan};
+  --c-violet: #{$violet};
+  --c-magenta: #{$magenta};
+  --c-amber: #{$amber};
+  --c-lime: #{$lime};
+  --c-dim: #{$dim-2};
+  --bg: #{$bg};
+  --surface: #{$surface};
+  --line: #{$line};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: $bg;
+  color: $text;
+  font-family: $font-sans;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+// Цветовые пятна + сетка на фоне страницы
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(34, 230, 255, 0.1), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 100% 35%, rgba(139, 92, 255, 0.09), transparent 65%),
+    radial-gradient(ellipse 50% 45% at -5% 75%, rgba(255, 61, 139, 0.06), transparent 65%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  @include grid-lines(rgba(255, 255, 255, 0.022), 56px);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 30%, transparent 85%);
+}
+
+a {
+  color: $cyan;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+::selection {
+  background: rgba($cyan, 0.28);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid $cyan;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+// Тонкие сканлайны поверх всего — CRT-эффект
+#root::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.014) 0 1px,
+    transparent 1px 4px
+  );
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
