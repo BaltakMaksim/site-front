@@ -95,13 +95,24 @@ npm run typecheck # только проверка типов
 ```
 src/
 ├── api/           # RxJS-клиент и хук подписки
-├── components/    # Hero, Skills, Projects, Contact, Ticker
-├── images/        # аватар (webp)
+├── assets/        # аватар (webp)
+├── audio/         # аудиодвижок (Web Audio) и хуки состояния
+├── components/    # Hero, Skills, Projects, Contact, Ticker, Audio
 ├── styles/        # _tokens.scss и global.scss
 └── types/         # типы контента
 ```
 
 Стили — SCSS Modules: токены и миксины в `src/styles/_tokens.scss`, каждый компонент держит свой `*.module.scss`.
+
+## Атмосферный плеер
+
+`public/music/aiMusic.mp3` — фоновый трек, элемент оформления, не проект портфолио. Он не входит в данные бэкенда и не участвует в списках навыков/проектов.
+
+- `components/Audio/SoundGate.tsx` — стартовый вопрос «включить звук?», выбор хранится в `localStorage` (`sitemaxim:sound`).
+- `components/Audio/AmbientPlayer.tsx` — плавающий плеер: canvas-волна на `AnalyserNode`, play/pause, перемотка, состояние `on air`/`standby`, сворачивание (`sitemaxim:player-open`).
+- `audio/AudioEngine.ts` — единственный владелец `HTMLAudioElement` и `AudioContext`, состояние отдаётся через RxJS. `preload="none"`: файл скачивается только после явного действия пользователя.
+
+Подпись в плеере: всё сгенерировано ИИ, кроме записи голоса автора — её обработал ИИ. Трек сделан сторонним сервисом, поэтому в портфолио не подаётся.
 
 ## Контент
 

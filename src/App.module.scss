@@ -4,6 +4,8 @@
   min-height: 100dvh;
   position: relative;
   z-index: 1;
+  // Запас под плавающий плеер, чтобы он не накрывал футер
+  padding-bottom: clamp(64px, 11vh, 120px);
 }
 
 .container {

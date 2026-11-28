@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import avatarImg from '../../images/avatar.webp'
+import avatarImg from '../../assets/images/avatar.webp'
 import type { Profile } from '../../types/content'
 import styles from './Hero.module.scss'
 

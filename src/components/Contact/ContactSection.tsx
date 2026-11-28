@@ -20,7 +20,7 @@ export function ContactSection({ links }: { links: LinkItem[] }) {
           03
         </span>
         <div className={styles.headerText}>
-          <p className={styles.eyebrow}>// contacts</p>
+          <p className={styles.eyebrow}>// контакты</p>
           <h2 id="contacts-title" className={styles.title}>
             Давайте на связи
           </h2>

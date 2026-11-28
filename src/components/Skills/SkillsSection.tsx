@@ -12,7 +12,7 @@ export function SkillsSection({ groups }: { groups: SkillGroup[] }) {
           01
         </span>
         <div className={styles.headerText}>
-          <p className={styles.eyebrow}>// skills</p>
+          <p className={styles.eyebrow}>// навыки</p>
           <h2 id="skills-title" className={styles.title}>
             Сферы, в которых работаю
           </h2>

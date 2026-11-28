@@ -1,0 +1,154 @@
+@use '../../styles/tokens' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba($cyan, 0.08), transparent 70%),
+    rgba(4, 6, 11, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeIn 320ms $ease both;
+}
+
+.card {
+  position: relative;
+  width: min(430px, 100%);
+  padding: 30px clamp(22px, 4vw, 34px) 24px;
+  border: 1px solid $line-bright;
+  border-radius: $radius;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% -30%, rgba($cyan, 0.14), transparent 62%),
+    linear-gradient(160deg, $surface-2, $bg-soft 75%);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.7),
+    0 0 70px rgba($cyan, 0.07);
+  overflow: hidden;
+  animation: rise 480ms $ease 60ms both;
+
+  @include corner-brackets(18px, rgba($cyan, 0.4), 10px);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  @include mono-label($cyan, 10px);
+  letter-spacing: 0.22em;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(24px, 5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: $dim;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.primary,
+.secondary {
+  flex: 1;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 200ms $ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease,
+    color 200ms ease;
+}
+
+.primary {
+  border: 0;
+  background: linear-gradient(100deg, $cyan, $violet);
+  color: #04060b;
+  box-shadow: 0 6px 26px rgba($cyan, 0.26);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 34px rgba($cyan, 0.4);
+  }
+}
+
+.secondary {
+  border: 1px solid $line-bright;
+  background: rgba(255, 255, 255, 0.02);
+  color: $text;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: $cyan;
+    background: rgba($cyan, 0.07);
+    color: $cyan;
+  }
+}
+
+.note {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid $line;
+  font-size: 11px;
+  line-height: 1.6;
+  color: $dim;
+
+  strong {
+    font-weight: 600;
+    color: rgba($cyan, 0.9);
+  }
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-family: $font-mono;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: $dim-2;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .actions {
+    flex-direction: column;
+  }
+}

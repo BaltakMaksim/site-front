@@ -11,7 +11,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <article className={styles.card}>
       <div className={styles.info}>
         <p className={styles.eyebrow}>
-          // project {String(index + 1).padStart(2, '0')}
+          // проект {String(index + 1).padStart(2, '0')}
         </p>
         <h3 className={styles.title}>{project.title}</h3>
         <p className={styles.description}>{project.description}</p>
@@ -78,7 +78,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </svg>
 
             <span className={styles.posterTitle}>{project.title}</span>
-            <span className={styles.posterSub}>gameplay clip</span>
+            <span className={styles.posterSub}>клип геймплея</span>
 
             <span className={styles.play}>
               <svg
@@ -115,7 +115,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           02
         </span>
         <div className={styles.headerText}>
-          <p className={styles.eyebrow}>// projects</p>
+          <p className={styles.eyebrow}>// проекты</p>
           <h2 id="projects-title" className={styles.title}>
             Что я сделал своими руками
           </h2>
